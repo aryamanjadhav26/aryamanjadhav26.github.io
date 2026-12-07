@@ -50,6 +50,14 @@
       {% for stage in (0..3) %}{% assign stage_x = stage | times: 73 | plus: 20 %}<rect class="motion-node motion-stage" style="--step:{{ stage }}" x="{{ stage_x }}" y="45" width="58" height="50"/>{% endfor %}
       <text class="motion-stage-label" x="32" y="75">IF</text><text class="motion-stage-label" x="105" y="75">ID</text><text class="motion-stage-label" x="178" y="75">EX</text><text class="motion-stage-label" x="251" y="75">WB</text>
       <text x="20" y="137">FETCH / DECODE / EXECUTE / WRITE</text>
+    {% when 'memory-hierarchy' %}
+      <path class="motion-wire" d="M82 36h26v34h25M82 104h26V70M190 70h42"/>
+      <rect class="motion-node motion-stage" x="20" y="18" width="62" height="36"/>
+      <rect class="motion-node motion-stage" x="20" y="86" width="62" height="36"/>
+      <rect class="motion-node motion-stage" style="--step:1" x="133" y="46" width="57" height="48"/>
+      <rect class="motion-node motion-stage" style="--step:2" x="232" y="46" width="68" height="48"/>
+      <text class="motion-stage-label" x="42" y="41">L1</text><text class="motion-stage-label" x="42" y="109">L1</text><text class="motion-stage-label" x="153" y="75">L2</text><text class="motion-stage-label" x="249" y="75">DRAM</text>
+      <text x="20" y="137">PRIVATE L1 / SHARED L2 / DRAM</text>
     {% when 'leaf' %}
       <g class="motion-green"><path d="M40 82V53h12V41h12V29h42v42H94v12H82v12H52V82z"/><path d="M40 92h12v12H40z"/></g>
       <path class="motion-wire" d="M119 68h32M185 68h25"/><rect class="motion-node motion-stage" x="151" y="47" width="34" height="42"/>

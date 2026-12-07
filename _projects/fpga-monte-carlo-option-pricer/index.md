@@ -5,7 +5,7 @@ permalink: /projects/fpga-monte-carlo-option-pricer/
 category: FPGA Acceleration
 card_order: -30
 animation: pipeline
-featured: true
+featured: false
 discipline: Hardware
 short_title: FPGA Monte Carlo Option Pricer
 visitor_summary: A streaming FPGA accelerator for Monte Carlo option pricing.

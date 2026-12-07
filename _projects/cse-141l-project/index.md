@@ -5,9 +5,9 @@ permalink: /projects/cse-141l-project/
 category: Computer Architecture
 card_order: 40
 animation: processor
-featured: false
+featured: true
 earlier_work: true
-discipline: Hardware
+discipline: Computer Architecture
 short_title: ANDOR-9 processor
 visitor_summary: An 8-bit processor, a custom instruction set, and an assembler to program it.
 contribution: Designed the SystemVerilog processor and built a Python assembler.

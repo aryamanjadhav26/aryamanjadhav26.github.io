@@ -7,7 +7,7 @@ category: Real-Time Systems & Communications
 discipline: Real-Time Systems
 card_order: -20
 animation: broadcast
-featured: true
+featured: false
 year: 2026
 period: Fall 2026–present
 project_status: In progress
