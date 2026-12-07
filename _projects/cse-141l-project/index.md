@@ -51,3 +51,11 @@ The processor executes a compact instruction set with ALU, memory, and control-f
 - Used modular SystemVerilog testbenches and waveform analysis to validate behavior.
 - Built a Python assembler for instruction encoding, macro expansion, labels, and ROM generation.
 - Evaluated how datapath and encoding decisions affect data movement and ISA usability.
+
+## What I’d change
+
+The 8-bit datapath meant handling 16-bit values one byte at a time. The compact instruction set left too much of that work to assembly. I’d keep the datapath and add a few instructions that work on pairs of registers. A two-byte add, for example, could reuse the 8-bit ALU in two steps, saving the carry from the low byte internally and feeding it into the high-byte addition. I’d keep the broader conversion routines in software so those arithmetic operations stay useful across programs.
+
+## How I’d evaluate the redesign
+
+I’d run the same conversion routines on both versions and compare program size and simulated cycles, with targeted tests for carry across the byte boundary and overflow. Then I’d synthesize and place and route both versions for the same target under the same constraints. I’d compare hardware area and post-route critical-path delay, then combine the simulated cycle counts with the achievable clock periods to estimate whether the shorter programs would actually finish sooner.

@@ -21,7 +21,7 @@ Open the local address printed by Jekyll. GitHub Pages continues to use the exis
 - `design/adding-projects.md`: publishing flags, filters, image conventions, and authoring instructions.
 - `design/content-sources.md`: source notes for the newer projects, research updates, attribution, and scoped results.
 
-The homepage moves from a short personal introduction to selected projects and contact. It does not repeat employment history, education, or a standalone skills inventory; the resume remains linked in navigation and contact. Project writeups expand on the work with problems, design choices, individual contributions, experiments, results, and lessons. Tools and research affiliations belong in the relevant project's context.
+The homepage moves from a short personal introduction to selected projects, an engineering journey, and contact. The resume remains linked in navigation and contact. Project writeups expand on the work with problems, design choices, individual contributions, experiments, results, and lessons. Tools and research affiliations belong in the relevant project's context.
 
 The homepage uses `featured: true` to showcase computer architecture, sensing, and machine learning projects. Both lists follow `card_order` (lower first), with MARGA leading. Use `period` for the known date or term and `earlier_work: true` for historical entries. The full index includes every visible project and uses each project's `discipline` for filtering.
 
