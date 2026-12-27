@@ -11,6 +11,7 @@ featured: true
 year: 2026
 period: Oct–Dec 2026
 project_status: Completed
+github: https://github.com/aryamanjadhav26/aigen-circuit-generation
 report: /assets/reports/aigen-paper.pdf
 report_label: Project paper (PDF)
 description: A generative model that drafts a logic circuit from its truth table, followed by classical steps that make it exact and small. Three-person team project.
