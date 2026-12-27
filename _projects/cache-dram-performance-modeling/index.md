@@ -9,6 +9,7 @@ period: Fall 2025
 featured: true
 project_status: Completed coursework
 animation: memory-hierarchy
+github: https://github.com/aryamanjadhav26/cpu-microarchitecture-performance-modeling
 description: A trace-driven C++ memory-system study of DRAM page policy and shared L2 cache partitioning for Georgia Tech ECE 6100.
 visitor_summary: A memory-system simulation comparing cache allocation and DRAM policies across single- and dual-core workloads.
 contribution: Extended the course simulator with cache and DRAM timing logic and static and utility-based L2 way partitioning.
@@ -33,9 +34,10 @@ I ran `bzip2` and `lbm` together for 100 million instructions per core. In the t
 | Static 4 / 12 | 55.78% | 162,113,281 |
 | Static 8 / 8 | 53.43% | 170,888,731 |
 | Static 12 / 4 | 52.34% | 178,579,771 |
-| Dynamic | 55.51% | 172,468,411 |
 
-The **12 / 4 split had the lowest L2 read miss rate**, but `lbm` slowed enough that the pair took about **10.2% more simulated cycles** than with the fastest split, 4 / 12. On `bzip2` with `libq`, the dynamic policy lowered the read miss rate from 70.85% to 67.47% versus an even split, while completion time improved by just 0.22%. The saved dynamic run for `lbm` with `libq` ended before it reported final counters.
+The **12 / 4 split had the lowest L2 read miss rate**, but `lbm` slowed enough that the pair took about **10.2% more simulated cycles** than with the fastest split, 4 / 12.
+
+This is why I'd change what the dynamic policy optimizes. Minimizing total misses is not the same as finishing sooner, so I'd weight each saved miss by the stall time it costs that core.
 
 ## DRAM page policy
 

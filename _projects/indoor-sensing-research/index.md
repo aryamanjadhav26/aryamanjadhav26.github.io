@@ -13,7 +13,7 @@ period: May 2026–present
 project_status: Ongoing research
 description: An investigation of physical resolution, processing losses, and learned multipath rejection.
 visitor_summary: Tracing where human detail is lost between raw radar measurements and a point cloud.
-contribution: Tracing losses through the sensing pipeline, testing detectors on real recordings, and investigating target–ghost separation.
+contribution: Traced losses through the sensing pipeline, tested detectors on real recordings, and developed a learned filter for multipath ghosts.
 report: /assets/reports/mmwave-cfar-summer-research.pdf
 report_label: Summer research report (PDF)
 report_secondary: true
@@ -57,7 +57,9 @@ Relaxing detection thresholds recovered weak human returns, but also admitted mo
 
 I implemented a Hough-transform method based on Feng's work to identify geometric relationships between targets and their multipath reflections. It was useful in simple, single-person scenes; more complex rooms and multiple subjects made separation less reliable in my tests.
 
-This motivated investigating **learned target–ghost relationships**. The continuing work uses a PairwiseNet baseline on the RaDICaL indoor dataset and explores representations and temporal evidence for ghost classification. The final architecture remains open.
+This motivated **learning the difference between a person and a ghost**. The resulting method keeps detection sensitive, groups neighboring points into small patches, and judges each patch by how it moves and how it relates to the rest of the scene. Judging patches instead of every pair of points keeps the computation small. I evaluated it on the public RaDICaL indoor dataset, always testing on a room left out of training.
+
+A paper on this method is under double-blind review. I'll link the paper and code when the review is over.
 
 The thread connecting the work is preserving useful human information: understanding the physical limit, locating avoidable processing loss, and testing what can distinguish the recovered returns from multipath.
 

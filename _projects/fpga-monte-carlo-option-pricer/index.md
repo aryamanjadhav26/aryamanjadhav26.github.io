@@ -57,12 +57,22 @@ The design is a five-stage `#pragma HLS DATAFLOW` pipeline, with stages running 
 - Constant folding of all drift and volatility coefficients at compile time.
 - First-order Taylor approximation on the vol-bumped paths to share one `expf` across base, up, and down, the single largest cycle saving in the design.
 
-## Results
+## How the design evolved
 
-The saved RTL co-simulation reports **Pass at 1,646 cycles**. The routed implementation meets a **3.5 ns clock constraint with positive setup slack**. These are tool results, not board-level timing measurements.
+| Version | Cycles | Clock after routing | Time |
+| --- | ---: | ---: | ---: |
+| Sequential baseline | 1,838,622 | 7.788 ns | 14.32 ms |
+| Pipelined loop | 135,203 | 9.933 ns | 1.34 ms |
+| Streaming, submitted | 1,650 | 2.688 ns | 4.44 µs |
+| Streaming, last saved build | 1,646 | 2.949 ns | 4.85 µs |
 
-The design was evaluated through cycle count, resource utilization, and achievable clock period. Those measures matter together: reducing cycles can still increase execution time if the design requires a slower clock.
+The baseline is my own unoptimized sequential kernel on the same FPGA, so the 3,228× speedup of the submitted version measures the redesign, not an advantage over a CPU. The last build saves four cycles but runs about 9% slower, because its clock is slower.
 
+These are RTL co-simulation and place-and-route results. The design was not run on a board.
+
+## Looking back
+
+The path stage sets the pace at 1,242 cycles, while the random-number stage finishes in 668 and waits. Doubling its lanes would help most, but the design already uses 284 of 360 DSP blocks. I would move the path update to fixed point first and spend the saved multipliers on more lanes. Sixty-four paths are also too few for a usable price, so I would add variance reduction before adding paths.
 
 ## Tech Stack
 

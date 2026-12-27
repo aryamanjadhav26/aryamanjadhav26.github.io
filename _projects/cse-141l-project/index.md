@@ -10,8 +10,9 @@ earlier_work: true
 discipline: Computer Architecture
 short_title: ANDOR-9 processor
 visitor_summary: An 8-bit processor, a custom instruction set, and an assembler to program it.
-contribution: Designed the SystemVerilog processor and built a Python assembler.
+contribution: Designed the instruction set and SystemVerilog processor, and built the Python assembler.
 year: 2025
+github: https://github.com/aryamanjadhav26/andor9-8bit-processor
 description: Designed a SystemVerilog load-store processor and assembler around a 9-bit ISA and 8-bit datapath, with multi-byte conversion routines for a custom 16-bit floating representation.
 card_summary: Compact SystemVerilog processor and assembler built around a 15-operation ISA, eight registers, and multi-byte arithmetic on an 8-bit datapath.
 visual_alt: Diagram of an 8-bit CPU instruction flow showing fetch, decode, execute, writeback, registers, and verification waveforms.
@@ -24,7 +25,7 @@ glance:
     value: Multi-byte arithmetic
 skills:
   - name: RTL design and verification
-    application: Building an 8-bit SystemVerilog datapath and validating it with testbenches and waveform analysis.
+    application: Building an 8-bit SystemVerilog datapath with block-level and processor-level testbenches.
   - name: Instruction-set design
     application: Fitting arithmetic, memory, and control flow into a 9-bit encoding with 15 operations.
   - name: Assembler development
@@ -32,30 +33,34 @@ skills:
 main-image: /project-visual.svg
 ---
 
-## What It Does
+## The question
 
-The processor executes a compact instruction set with ALU, memory, and control-flow operations while manipulating 16-bit values across an 8-bit datapath. The software exercises include integer/float conversion experiments using a project-specific 16-bit "IEEE-like" representation; the checked-in `int2float` routine documents a 1-bit sign, 8-bit exponent, and 7-bit mantissa, so the implementation should not be presented as IEEE-754 binary16.
+Can a very small, general instruction set handle 16-bit number conversion on an 8-bit processor? Building ANDOR-9 convinced me of the opposite approach: when the workload is fixed, specialize the instruction set.
 
-## Architecture
+## The design
 
-- 9-bit instruction encoding with a 15-instruction ISA.
-- 8-register file, including dedicated registers for immediates and flags.
-- A load-store datapath coordinating fetch, decode, ALU, memory, and writeback behavior.
-- Simple bypass logic for immediate values and memory-address paths.
-- Assembly programs for 16-bit arithmetic and integer/float representation experiments.
+I followed the RISC idea of few, simple, regular instructions. Each one is 9 bits: 3 for the operation and 6 for operands. That gives 15 operations, eight registers, and jumps that reach 32 instructions back or 31 forward. A custom Python assembler handles labels, larger constants, and program images.
 
-## Engineering Focus
+## What the small instruction set cost
 
-- Iterated on the ISA to fit useful behavior into tight encoding limits.
-- Mapped 16-bit numeric manipulation onto a tiny instruction set without dedicated floating-point hardware, using multi-step assembly routines and register pairs.
-- Used modular SystemVerilog testbenches and waveform analysis to validate behavior.
-- Built a Python assembler for instruction encoding, macro expansion, labels, and ROM generation.
-- Evaluated how datapath and encoding decisions affect data movement and ISA usability.
+**Most of the program was not doing the math.** In the 209-instruction integer-to-float program, 105 instructions are shifts, increments or constant loads. Five are additions. Building the constant 63 takes 11 instructions.
 
-## What I’d change
+**The carry was out of reach.** The hardware computes a carry, but no instruction can add with it or branch on it. Every 16-bit operation had to work around that.
 
-The 8-bit datapath meant handling 16-bit values one byte at a time. The compact instruction set left too much of that work to assembly. I’d keep the datapath and add a few instructions that work on pairs of registers. A two-byte add, for example, could reuse the 8-bit ALU in two steps, saving the carry from the low byte internally and feeding it into the high-byte addition. I’d keep the broader conversion routines in software so those arithmetic operations stay useful across programs.
+**Long programs strained the addressing.** A jump reaches about 32 instructions, while the conversion programs run to 100 and 209. I moved from absolute to relative jumps and gave each program its own memory image.
 
-## How I’d evaluate the redesign
+**Float addition showed what was missing.** While planning it I kept reaching for an OR, direct memory addresses and the carry flag. Those are the instructions this workload wanted.
 
-I’d run the same conversion routines on both versions and compare program size and simulated cycles, with targeted tests for carry across the byte boundary and overflow. Then I’d synthesize and place and route both versions for the same target under the same constraints. I’d compare hardware area and post-route critical-path delay, then combine the simulated cycle counts with the achievable clock periods to estimate whether the shorter programs would actually finish sooner.
+## What I'd build instead
+
+Every cost above has the same cause: the data is 16 bits wide and no instruction knows it. The workload was known in advance, so the hardware can. `NOP` occupies eight encodings and needs one. The other seven could add, negate and shift a register pair, count its leading zeros, skip on carry, and load a full constant. The 8-bit adder stays, and a pair operation runs it twice.
+
+The processor becomes less general and its control less uniform. In return, programs shrink, jumps come back in range, and the hardest logic moves from hand-written assembly into hardware that is tested once.
+
+## How I'd evaluate the redesign
+
+I'd run the same programs on both versions, compare instruction and cycle counts, then synthesize both to check that the added logic does not slow the clock enough to cancel the gain. The redesign is a proposal; I have not built it.
+
+## Verification
+
+Testbenches cover each block and the full processor, and a saved log shows a test program running to completion. This was submitted as a two-person course project.

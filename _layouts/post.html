@@ -14,10 +14,12 @@ layout: wrapper
   {% endif %}
   {% assign primary_report = page.report %}
   {% if page.report_secondary %}{% assign primary_report = false %}{% endif %}
-  {% if page.github or primary_report or page.paper or page.poster or page.demo %}
+  {% if page.github or primary_report or page.paper or page.poster or page.demo or page.slides or page.video %}
     <nav class="project-actions" aria-label="Project resources">
       {% if page.github %}<a href="{{ page.github }}" target="_blank" rel="noopener noreferrer">Source code ↗<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}
       {% if page.demo %}<a href="{{ page.demo }}" target="_blank" rel="noopener noreferrer">Demo ↗<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}
+      {% if page.video %}<a href="{{ page.video }}" target="_blank" rel="noopener noreferrer">Presentation video ↗<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}
+      {% if page.slides %}<a href="{{ page.slides | relative_url }}" download>Slides (PowerPoint) ↓</a>{% endif %}
       {% if primary_report %}<a href="{{ page.report | relative_url }}" target="_blank" rel="noopener noreferrer">{{ page.report_label | default: 'Report' | escape }} ↗<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}
       {% if page.paper %}<a href="{{ page.paper | relative_url }}" target="_blank" rel="noopener noreferrer">Paper ↗<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}
       {% if page.poster %}<a href="{{ page.poster | relative_url }}" target="_blank" rel="noopener noreferrer">Poster ↗<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}

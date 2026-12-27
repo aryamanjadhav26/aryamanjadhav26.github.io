@@ -9,6 +9,7 @@ period: Fall 2025
 featured: true
 project_status: Completed coursework
 animation: processor
+github: https://github.com/aryamanjadhav26/cpu-microarchitecture-performance-modeling
 description: Trace-driven C++ models of instruction mix, in-order pipelines, branch prediction, and out-of-order scheduling for Georgia Tech ECE 6100.
 visitor_summary: A trace-driven CPU study of when forwarding, branch prediction, and out-of-order scheduling improve performance.
 contribution: Extended the course simulators with pipeline hazard handling, a Gshare predictor, and out-of-order execution logic.
@@ -44,6 +45,8 @@ I held pipeline width at two and load latency at four cycles, then changed only 
 | `libq` | 0.500 | 0.500 |
 
 `mcf` went from **10,530,617 to 6,181,386 simulated cycles**, a **41.3% reduction**. In the same comparison, `gcc` and `bzip2` improved by a few percent, and `libq` was already at the model's two-wide throughput limit to the reported precision. The gains describe these traces and settings in simulation.
+
+The repository has the full design and results. The course does not allow the simulator code to be published.
 
 ## Related work
 

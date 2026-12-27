@@ -33,7 +33,11 @@ hero_intro: >-
 
 # Link your resume.
 # You can place your resume in assets/resume/{resume.pdf} or add an external link.
-resume-url: /assets/resume/Resume.pdf
+resumes:
+  - label: Hardware & architecture
+    url: /assets/resume/Aryaman_Jadhav_Hardware.pdf
+  - label: Radar & sensing
+    url: /assets/resume/Aryaman_Jadhav_Radar.pdf
 
 
 

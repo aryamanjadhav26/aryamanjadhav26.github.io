@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Database Management System
+title: Command Layer for a C++ Database
 permalink: /projects/database-management-system/
 category: Systems Architecture
 card_order: 60
@@ -8,50 +8,36 @@ animation: database
 featured: false
 earlier_work: true
 discipline: Software & ML
-visitor_summary: A small C++ database engine that routes commands through parsing, execution, and storage layers.
-contribution: Built the engine foundation with separate command, storage, and presentation layers.
+visitor_summary: A design for how a small C++ database finds the right handler for each command.
+contribution: Designed a command-processing layer that separates recognizing, parsing, and running a command.
 year: 2024
-description: Built a lightweight C++ DBMS skeleton with a tokenizer, command router, block storage layer, and tabular output views.
-card_summary: C++ database-engine foundation with explicit boundaries between tokenization, command dispatch, block storage, and presentation.
+github: https://github.com/aryamanjadhav26/cpp-database-command-layer
+description: The command front end of a two-person C++17 course project, built around a chain of handlers on top of a supplied framework.
+card_summary: Command handling for a small C++ database, separating recognition, parsing, and execution.
 visual_alt: Diagram of a C++ DBMS pipeline from CLI input through tokenizer, command routing, execution, block storage, and table output.
-card_glance:
-  - label: Pattern
-    value: Layered architecture
-  - label: Core
-    value: Command dispatch + block storage
-  - label: Lesson
-    value: Separation of concerns
 glance:
   - label: Language
-    value: C++
-  - label: Core
-    value: Parser + storage
+    value: C++17
   - label: Pattern
-    value: Command chain
+    value: Chain of handlers
+  - label: Scope
+    value: First project stage
 skills:
   - name: C++ interface design
-    application: Separating command handling, block storage, and output behind small interfaces.
-  - name: Command parsing
-    application: Building tokenization and command dispatch so execution logic does not manipulate raw input.
-  - name: Regression testing
-    application: Exercising the interactive controller path through script-level tests.
+    application: Separating command recognition, parsing, and execution behind one small interface.
 main-image: /project-visual.svg
 ---
 
-## What It Does
+## The question
 
-This project is a database engine foundation: user commands are tokenized, routed through command handlers, executed against storage abstractions, and returned through view objects.
+How should a database decide which part of the program handles a command? I worked on this for the first stage of a two-person course project with Kanishka Roy.
 
-## Architecture
+## The design
 
-- `AppController` coordinates command routing, errors, and output.
-- Tokenizer and scanner own lexical parsing so execution never manipulates raw strings.
-- Chain-of-responsibility command processors make new commands easy to add.
-- Block-oriented storage APIs prepare the engine for buffer pools, free-space maps, and logging.
-- `View` and `TabularView` keep presentation separate from execution logic.
+Handlers form a chain. Each one either accepts a command or passes it on. An accepted command becomes a small statement object, which is then run and shown through a view. Adding a command means adding a handler, and parsing can be tested without running anything.
 
-## Engineering Focus
+The course supplied the tokenizer, block storage, view base class, and tests. My redesign recognizes the four application commands and builds statements for them. Running them, and the database and table handlers, were outside this part.
 
-- Designed for growth instead of one-off demo behavior.
-- Kept interfaces small so parser, executor, storage, and output can evolve independently.
-- Used script-level tests that exercise the same controller path as interactive CLI use.
+## Looking back
+
+A chain is more than this needs. The first keyword already identifies the command, so a table from keyword to handler would be simpler and easier to read. The chain earns its cost when several handlers might claim the same input.
