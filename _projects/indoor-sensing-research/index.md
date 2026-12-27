@@ -9,8 +9,8 @@ card_order: -50
 animation: radar
 featured: true
 year: 2026
-period: May 2026–present
-project_status: Ongoing research
+period: May–Dec 2026
+project_status: Completed research
 description: An investigation of physical resolution, processing losses, and learned multipath rejection.
 visitor_summary: Tracing where human detail is lost between raw radar measurements and a point cloud.
 contribution: Traced losses through the sensing pipeline, tested detectors on real recordings, and developed a learned filter for multipath ghosts.
@@ -29,7 +29,7 @@ card_visual: /project-visual.svg
 terminal_visual: true
 visual_width: 960
 visual_height: 360
-visual_alt: Conceptual illustration of radar returns and multipath rejection, one branch of an ongoing sensing investigation.
+visual_alt: Conceptual illustration of radar returns and multipath rejection, one part of the sensing investigation.
 visual_caption: Conceptual illustration of target returns and multipath separation.
 ---
 
@@ -67,4 +67,4 @@ The thread connecting the work is preserving useful human information: understan
 
 The summer MATLAB work uses a TI AWR6843ISK, DCA1000 capture card, and Intel RealSense D455. Depth-derived target regions provide a reference for examining radar returns. The later learned-classifier work uses the RaDICaL dataset; it is a separate experimental setting.
 
-[Summer research report (PDF, 26 pages)]({{ '/assets/reports/mmwave-cfar-summer-research.pdf' | relative_url }}) — supporting notes on the detector experiments, alongside the hardware investigation, Hough implementation, and continuing classifier work. The report covers one part of the research.
+[Summer research report (PDF, 26 pages)]({{ '/assets/reports/mmwave-cfar-summer-research.pdf' | relative_url }}) — supporting notes on the detector experiments, alongside the hardware investigation, Hough implementation, and early classifier work. The report covers one part of the research.
