@@ -13,6 +13,7 @@ contribution: Designed the streaming HLS kernel and optimized the simulation sta
 year: 2026
 period: Feb–Apr 2026
 project_status: Completed build
+github: https://github.com/aryamanjadhav26/fpga-monte-carlo-option-pricer
 description: Vitis HLS Monte Carlo Asian option pricer that computes price, delta, gamma, and vega in a five-stage streaming pipeline synthesized as one FPGA kernel.
 card_summary: Five-stage HLS dataflow design for Asian-option price and Greeks, with a Taylor approximation that shares one exponential across base and volatility-bumped paths.
 visual_alt: Diagram of a five-stage HLS dataflow pipeline on FPGA. Seeds stream into a xorshift PRNG, a Box-Muller transform with cosine LUT, GBM path simulation across 64 paths × 64 timesteps, and a payoff-reduction stage that emits price, delta, gamma, and vega.
