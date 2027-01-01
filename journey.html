@@ -1,0 +1,21 @@
+---
+layout: wrapper
+permalink: /journey/
+title: Journey
+description: How Aryaman Jadhav went from circuit layout to processor design, performance modeling, and indoor radar research.
+---
+<section class="page-section" aria-labelledby="journey-heading">
+  <h1 id="journey-heading" class="page-title">How I got here<span class="accent">.</span></h1>
+  <ol class="journey-full">
+    {% for step in site.data.journey %}
+    <li>
+      <p class="journey-when">{{ step.when | escape }}</p>
+      <div>
+        <h2>{{ step.title | escape }}</h2>
+        <p class="journey-place">{{ step.place | escape }}</p>
+        <div class="journey-detail">{{ step.detail | markdownify }}</div>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

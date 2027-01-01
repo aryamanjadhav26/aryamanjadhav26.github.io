@@ -18,6 +18,14 @@ layout: null
     <priority>0.8</priority>
   </url>
 
+  {% assign section_pages = '/journey/,/resume/' | split: ',' %}{% for section_url in section_pages %}
+  <url>
+    <loc>{{ section_url | absolute_url }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  {% endfor %}
   <!-- Project Pages -->
   {% for project in site.projects %}
   {% unless project.hidden %}

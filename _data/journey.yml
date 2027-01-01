@@ -1,0 +1,27 @@
+# One source for the homepage timeline (short) and the Journey page (detail).
+- title: Circuit design and layout
+  place: UC San Diego
+  when: Undergraduate
+  short: Designed a two-stage amplifier and laid out an 8-bit Kogge–Stone adder, the same design running in Fig. 1.
+  detail: |
+    I led the design and simulation of a two-stage operational transconductance amplifier, balancing gain, bandwidth, stability, and power. My teammate contributed to the bias circuit.
+
+    I also designed and laid out an 8-bit Kogge–Stone adder in Cadence Virtuoso and checked its delay and power in simulation.
+- title: My first processor
+  place: UC San Diego
+  when: "2025"
+  short: Built a small processor and its assembler, and saw how much work a compact instruction set leaves to software.
+  detail: |
+    In my final quarter, I designed the [ANDOR-9 processor](/projects/cse-141l-project/) and its assembler. Fitting 16-bit arithmetic onto an 8-bit datapath exposed how much work a compact instruction set can leave to assembly.
+- title: Processor and memory modeling
+  place: Georgia Tech
+  when: Fall 2025
+  short: Measured how the same hardware change helps one program and does nothing for another.
+  detail: |
+    In ECE 6100, I used workload traces to measure how [instruction scheduling](/projects/cpu-performance-modeling/) and [cache and memory policies](/projects/cache-dram-performance-modeling/) affect performance. Seeing the same architecture change pay off differently across workloads made the case for specialized hardware click for me.
+- title: Indoor mmWave sensing
+  place: Georgia Tech, MARGA Lab
+  when: "2026"
+  short: Traced where a radar loses the person it is looking at, then worked on getting them back.
+  detail: |
+    When my [posture study](/projects/radar-posture-recognition/) struggled across rooms, I wanted to understand where the radar was losing useful returns. That became my [research with Prof. Karthikeyan Sundaresan](/projects/indoor-sensing-research/) on recovering weak returns and filtering out reflections within the radar's compute budget.

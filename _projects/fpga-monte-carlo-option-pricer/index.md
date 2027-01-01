@@ -10,6 +10,9 @@ discipline: Hardware
 short_title: FPGA Monte Carlo Option Pricer
 visitor_summary: A streaming FPGA accelerator for Monte Carlo option pricing.
 contribution: Designed the streaming HLS kernel and optimized the simulation stages.
+question: How fast can an FPGA price an option by simulation?
+finding: The streaming redesign ran 3,228 times faster than my own sequential version, in simulation.
+figure_caption: "Illustration: five stages running at once"
 year: 2026
 period: Feb–Apr 2026
 project_status: Completed build

@@ -13,6 +13,15 @@ github: https://github.com/aryamanjadhav26/cpu-microarchitecture-performance-mod
 description: Trace-driven C++ models of instruction mix, in-order pipelines, branch prediction, and out-of-order scheduling for Georgia Tech ECE 6100.
 visitor_summary: A trace-driven CPU study of when forwarding, branch prediction, and out-of-order scheduling improve performance.
 contribution: Extended the course simulators with pipeline hazard handling, a Gshare predictor, and out-of-order execution logic.
+question: When does smarter instruction scheduling pay off?
+finding: Out-of-order scheduling cut one program's simulated run time by 41% and left another unchanged.
+evidence:
+  title: "Simulated cycles saved by out-of-order scheduling, per program"
+  bars:
+    - { label: "mcf", value: 41.3, display: "41.3%", lead: true }
+    - { label: "gcc", value: 3.5, display: "3.5%" }
+    - { label: "bzip2", value: 2.0, display: "2.0%" }
+    - { label: "libq", value: 0, display: "0%" }
 glance:
   - label: Out-of-order scheduling on mcf
     value: 41.3% fewer simulated cycles

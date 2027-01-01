@@ -17,6 +17,14 @@ report_label: Project paper (PDF)
 description: A generative model that drafts a logic circuit from its truth table, followed by classical steps that make it exact and small. Three-person team project.
 visitor_summary: Generating small, functionally correct logic circuits from their truth tables.
 contribution: Ran a parallel study, in my own implementation, of what the generator can learn and what must be computed exactly.
+question: Can a model draft a smaller circuit from its truth table?
+finding: Our pipeline's advantage over the standard tool grew with circuit size, up to 23% fewer gates.
+evidence:
+  title: "Gates saved against the same tool alone, by number of inputs"
+  bars:
+    - { label: "6 inputs", value: 3.0, display: "3.0%" }
+    - { label: "7 inputs", value: 12.6, display: "12.6%" }
+    - { label: "8 inputs", value: 22.6, display: "22.6%", lead: true }
 skills:
   - name: Generative model development
     application: Building a discrete flow-matching model in PyTorch that revises a whole circuit at once.

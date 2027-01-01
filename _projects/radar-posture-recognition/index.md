@@ -14,6 +14,16 @@ project_status: Completed study
 description: A five-posture radar classifier that showed why better indoor sensing has to start at detection, before any model.
 visitor_summary: Recognizing seated posture from radar, and why the answer starts with detection.
 contribution: Worked on the radar pipeline and point-cloud models, and traced their limits back to the detection stage.
+question: Can a small radar tell how someone is sitting?
+finding: The network and postures stayed the same. Changing the radar data changed the accuracy.
+evidence:
+  title: "Posture accuracy on people not seen in training"
+  max: 100
+  bars:
+    - { label: "Dense radar, person 1", value: 98.5, display: "98.5%" }
+    - { label: "Dense radar, person 2", value: 80.6, display: "80.6%" }
+    - { label: "Small radar, average", value: 57, display: "57%", lead: true }
+    - { label: "Guessing, 1 in 5", value: 20, display: "20%" }
 skills:
   - name: Point-cloud classification
     application: Developing a five-class seated-posture classifier from sparse radar measurements.

@@ -15,6 +15,14 @@ short_title: Short, readable project name
 description: A concise technical overview of what exists today.
 visitor_summary: One plain-language sentence about the problem and what the project does.
 contribution: The specific part you designed, built, integrated, or evaluated.
+# The index row reads as a question and its answer. Omit finding until a result supports it.
+# question: The one thing this project set out to learn?
+# finding: What came out of it, in one plain sentence.
+# evidence:
+#   title: "What is plotted, and under what conditions"
+#   bars:
+#     - { label: "Baseline", value: 40, display: "40%" }
+#     - { label: "This design", value: 12, display: "12%", lead: true }
 # Choose an existing conceptual illustration, or add a case to _includes/project-animation.html.
 # animation: pipeline
 # Optional: two or three demonstrated skills, each tied to your own contribution.

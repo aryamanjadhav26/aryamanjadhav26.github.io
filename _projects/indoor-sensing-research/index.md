@@ -14,6 +14,9 @@ project_status: Completed research
 description: An investigation of physical resolution, processing losses, and learned multipath rejection.
 visitor_summary: Tracing where human detail is lost between raw radar measurements and a point cloud.
 contribution: Traced losses through the sensing pipeline, tested detectors on real recordings, and developed a learned filter for multipath ghosts.
+question: Where does a radar lose the details of a person?
+finding: Much of it is thrown away at the detection step, before any model sees it.
+figure_caption: "Illustration: returns from people, and reflections to reject"
 report: /assets/reports/mmwave-cfar-summer-research.pdf
 report_label: Summer research report (PDF)
 report_secondary: true

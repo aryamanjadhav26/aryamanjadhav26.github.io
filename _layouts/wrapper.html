@@ -67,6 +67,8 @@
     <link rel="stylesheet" href="{{ '/css/terminal.css' | relative_url }}">
 
     <script src="{{ '/assets/js/script.js' | relative_url }}" defer></script>
+    {% if page.url == '/' %}<script src="{{ '/assets/js/adder.js' | relative_url }}" defer></script>{% endif %}
+    <script src="{{ '/assets/js/terminal.js' | relative_url }}" defer></script>
 
     <!-- Google Analytics 4 -->
     {% if site.google_analytics %}
@@ -85,7 +87,9 @@
     <!-- NAVBAR -->
     {% include navbar.html %}
 
-    <main id="main-content" class="page">{{ content }}</main>
+    <main id="main-content" class="page">{{ content }}
+    {% include contact.html %}</main>
     {% include footer.html %}
+    {% include terminal.html %}
 </body>
 </html>

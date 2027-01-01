@@ -59,6 +59,13 @@ for path, page in pages.items():
     for error in page.errors:
         errors.append(f'{path.relative_to(ROOT)}: {error}')
     # Search verification documents have no portfolio layout.
+    if 'main-content' in page.ids:
+        # Contact is the foot of every page, so no menu link may jump into the middle of another page.
+        if 'contact' not in page.ids:
+            errors.append(f'{path.relative_to(ROOT)}: missing contact section')
+        for reference in page.references:
+            if reference.startswith('/') and '#' in reference:
+                errors.append(f'{path.relative_to(ROOT)}: link jumps into another page: {reference}')
     if 'main-content' in page.ids and page.headings != 1:
         errors.append(f'{path.relative_to(ROOT)}: expected one h1, got {page.headings}')
     for reference in page.references:

@@ -1,9 +1,24 @@
+{% comment %}
+  Navigation has one rule: Projects, Journey and Resume are pages; Contact is the foot of the page you are on.
+  The path on the left always says where you are, and every part of it is a link.
+{% endcomment %}
+{% assign path_parts = page.url | remove: '.html' | split: '/' %}
 <header class="site-header" id="top">
-  <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="Aryaman Jadhav, home"><span class="accent">aj_</span><span class="brand-label"> / portfolio</span></a>
+  <nav class="site-path" aria-label="Breadcrumb">
+    <ol>
+      <li><a class="site-brand" href="{{ '/' | relative_url }}" aria-label="Aryaman Jadhav, home"{% if page.url == '/' %} aria-current="page"{% endif %}><span class="accent">aj_</span><span class="brand-label"><span class="path-slash">/</span>portfolio</span></a></li>
+      {% assign path_url = '/' %}
+      {% for part in path_parts %}{% if part != '' %}
+      {% assign path_url = path_url | append: part | append: '/' %}
+      <li><span class="path-slash" aria-hidden="true">/</span>{% if forloop.last %}<span class="path-here" aria-current="page">{{ part | escape }}</span>{% else %}<a href="{{ path_url | relative_url }}">{{ part | escape }}</a>{% endif %}</li>
+      {% endif %}{% endfor %}
+    </ol>
+  </nav>
   <nav class="site-nav" aria-label="Main navigation">
     <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% elsif page.collection == 'projects' %} aria-current="true"{% endif %}>Projects</a>
-    <a href="{{ '/#journey' | relative_url }}">Journey</a>
-    <a href="{{ '/#resumes' | relative_url }}">Resume</a>
-    <a href="{{ '/#contact' | relative_url }}">Contact</a>
+    <a href="{{ '/journey/' | relative_url }}"{% if page.url == '/journey/' %} aria-current="page"{% endif %}>Journey</a>
+    <a href="{{ '/resume/' | relative_url }}"{% if page.url == '/resume/' %} aria-current="page"{% endif %}>Resume</a>
+    <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↓</span></a>
+    <button class="terminal-toggle" type="button" data-terminal-open hidden aria-label="Open terminal navigation" title="Terminal ( ` )">&gt;_</button>
   </nav>
 </header>

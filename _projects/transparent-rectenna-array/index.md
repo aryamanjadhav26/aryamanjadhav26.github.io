@@ -11,6 +11,9 @@ discipline: RF & Sensing
 short_title: Transparent Rectenna Array
 visitor_summary: Modeling how a transparent antenna array turns radio-frequency energy into DC power.
 contribution: Built the scalable HFSS-to-ADS co-simulation for the team-designed array.
+question: Can a see-through antenna array turn radio waves into power?
+finding: Six elements produced 4.51 V in simulation, close to the published plexiglass version.
+figure_caption: "Illustration: radio waves in, DC power out"
 year: 2026
 description: Built a scalable ADS co-simulation for a team-designed transparent fused-quartz rectenna array by translating the HFSS multiport model into circuit-level elements.
 card_summary: HFSS-to-ADS modeling work that turns a six-element antenna-array S-parameter model into a scalable rectifier simulation.

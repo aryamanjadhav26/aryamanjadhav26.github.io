@@ -14,6 +14,14 @@ project_status: Completed prototype
 description: A simulated system that broadcasts tiny, trusted updates over a slow radio link, so shelters and fire stations can answer questions offline.
 visitor_summary: Keeping disaster updates correct and current over a slow, unreliable link.
 contribution: Set the problem, safety rules, and evaluation, and directed AI agents that wrote most of the code.
+question: Can shelters get correct updates without the internet?
+finding: Smarter scheduling got 98% of critical updates through in time, up from 79%.
+evidence:
+  title: "Simulated critical updates on time at the two hardest-to-reach sites"
+  max: 100
+  bars:
+    - { label: "Simple repeats", value: 79, display: "79%" }
+    - { label: "STORM", value: 98, display: "98%", lead: true }
 skills:
   - name: Systems requirements analysis
     application: Reviewing AI-proposed lifecycle rules to distinguish stale, withdrawn, and confirmed information.

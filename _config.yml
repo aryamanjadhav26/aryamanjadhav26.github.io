@@ -21,9 +21,8 @@ personal_note: >-
   The projects got better. The squat just got heavier.
 description: >-
   Electrical and computer engineering portfolio spanning hardware, software, machine learning, and systems research.
-hero_intro: >-
-  I like building things and figuring out how they work.
-  
+hero_role: Computer architecture, sensing & machine learning
+hero_background: M.S. in electrical and computer engineering, Georgia Tech
 
 
 # Place your profile image in /assets/images/profile-image/folder and edit the file name
@@ -36,8 +35,12 @@ hero_intro: >-
 resumes:
   - label: Hardware & architecture
     url: /assets/resume/Aryaman_Jadhav_Hardware.pdf
+    file: hardware.pdf
+    focus: Processor and memory-system modeling, FPGA acceleration, and digital design.
   - label: Radar & sensing
     url: /assets/resume/Aryaman_Jadhav_Radar.pdf
+    file: radar.pdf
+    focus: Radar signal processing, detection, and learning from point clouds.
 
 
 
