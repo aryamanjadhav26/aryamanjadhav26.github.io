@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const row = illustration.closest('.project-row');
       if (row) {
         row.addEventListener('pointerenter', () => playIllustration(illustration));
-        row.addEventListener('focus', () => playIllustration(illustration));
+        row.addEventListener('focusin', () => playIllustration(illustration));
       }
     });
     replayButtons.forEach(button => {

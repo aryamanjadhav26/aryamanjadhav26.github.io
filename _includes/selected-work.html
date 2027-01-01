@@ -1,0 +1,22 @@
+{% comment %} Homepage work, told as decisions. A short text and one still drawing of the finding. {% endcomment %}
+{% assign selected = site.projects | where_exp: 'item', 'item.hidden != true' | where: 'featured', true | sort: 'card_order' %}
+<section id="projects" class="projects-section" aria-labelledby="projects-heading">
+  <div class="section-heading"><h2 id="projects-heading"><span class="section-index">01 /</span> Selected work</h2><a class="small-link" href="{{ '/projects/' | relative_url }}">All projects →</a></div>
+  <ol class="story-list">
+    {% for item in selected %}
+    <li class="story" data-project>
+      <div class="story-copy">
+        <p class="project-category">{{ item.discipline | escape }}{% if item.period %}<span>{{ item.period | escape }}</span>{% endif %}</p>
+        <h3><a href="{{ item.url | relative_url }}">{{ item.home_title | default: item.short_title | default: item.title | escape }}&nbsp;<span class="project-arrow" aria-hidden="true">→</span></a></h3>
+        <dl class="story-steps">
+          <div><dt>Problem</dt><dd>{{ item.story.problem | escape }}</dd></div>
+          <div><dt>Found</dt><dd>{{ item.story.found | escape }}</dd></div>
+          <div><dt>Decided</dt><dd>{{ item.story.decided | escape }}</dd></div>
+        </dl>
+      </div>
+      {% include story-visual.html kind=item.story.visual %}
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="project-browse-more"><a class="text-link" href="{{ '/projects/' | relative_url }}">See all {{ site.projects | where_exp: 'item', 'item.hidden != true' | size }} projects <span aria-hidden="true">→</span></a></div>
+</section>

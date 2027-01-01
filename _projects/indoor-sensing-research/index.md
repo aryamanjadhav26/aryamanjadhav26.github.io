@@ -15,6 +15,11 @@ description: An investigation of physical resolution, processing losses, and lea
 visitor_summary: Tracing where human detail is lost between raw radar measurements and a point cloud.
 contribution: Traced losses through the sensing pipeline, tested detectors on real recordings, and developed a learned filter for multipath ghosts.
 question: Where does a radar lose the details of a person?
+story:
+  visual: radar
+  problem: A radar posture classifier generalized poorly to new rooms.
+  found: Detection was dropping weak returns from the person. A lower threshold recovered them, but also let in multipath.
+  decided: Let the detector keep weak returns, and move multipath rejection to a lightweight filter after it.
 finding: Much of it is thrown away at the detection step, before any model sees it.
 figure_caption: "Illustration: returns from people, and reflections to reject"
 report: /assets/reports/mmwave-cfar-summer-research.pdf

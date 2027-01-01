@@ -5,7 +5,7 @@ permalink: /projects/cse-141l-project/
 category: Computer Architecture
 card_order: 40
 animation: processor
-featured: true
+featured: false
 earlier_work: true
 discipline: Computer Architecture
 short_title: ANDOR-9 processor

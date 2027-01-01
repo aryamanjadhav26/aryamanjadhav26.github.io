@@ -2,7 +2,7 @@
 - title: Circuit design and layout
   place: UC San Diego
   when: Undergraduate
-  short: Designed a two-stage amplifier and laid out an 8-bit Kogge–Stone adder, the same design running in Fig. 1.
+  short: Designed a two-stage amplifier and laid out an 8-bit Kogge–Stone adder.
   detail: |
     I led the design and simulation of a two-stage operational transconductance amplifier, balancing gain, bandwidth, stability, and power. My teammate contributed to the bias circuit.
 
@@ -13,6 +13,12 @@
   short: Built a small processor and its assembler, and saw how much work a compact instruction set leaves to software.
   detail: |
     In my final quarter, I designed the [ANDOR-9 processor](/projects/cse-141l-project/) and its assembler. Fitting 16-bit arithmetic onto an 8-bit datapath exposed how much work a compact instruction set can leave to assembly.
+- title: GPS-guided racing
+  place: UC San Diego
+  when: Spring 2025
+  page_only: true
+  detail: |
+    My team raced a small [GPS-guided car](/projects/autonomous-vehicle-development-platform/). I configured the GPS receiver and connected its output to the car's control software. We hit more software bugs than most teams, including version mismatches on our Jetson, and still finished runner-up among 18.
 - title: Processor and memory modeling
   place: Georgia Tech
   when: Fall 2025

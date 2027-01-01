@@ -5,13 +5,18 @@ permalink: /projects/fpga-monte-carlo-option-pricer/
 category: FPGA Acceleration
 card_order: -30
 animation: pipeline
-featured: false
+featured: true
 discipline: Hardware
 short_title: FPGA Monte Carlo Option Pricer
 visitor_summary: A streaming FPGA accelerator for Monte Carlo option pricing.
 contribution: Designed the streaming HLS kernel and optimized the simulation stages.
 question: How fast can an FPGA price an option by simulation?
-finding: The streaming redesign ran 3,228 times faster than my own sequential version, in simulation.
+story:
+  visual: pipeline
+  problem: Each time step depends on the last, so a single price path stalls the pipeline.
+  found: The paths are independent, so running many in parallel hides that dependency.
+  decided: Interleave 64 paths through a five-stage streaming pipeline, for a calculated 2,950× speedup over my sequential baseline.
+finding: The streaming redesign reached a calculated 2,950× speedup over my own sequential baseline.
 figure_caption: "Illustration: five stages running at once"
 year: 2026
 period: Feb–Apr 2026
@@ -70,7 +75,7 @@ The design is a five-stage `#pragma HLS DATAFLOW` pipeline, with stages running 
 | Streaming, submitted | 1,650 | 2.688 ns | 4.44 µs |
 | Streaming, last saved build | 1,646 | 2.949 ns | 4.85 µs |
 
-The baseline is my own unoptimized sequential kernel on the same FPGA, so the 3,228× speedup of the submitted version measures the redesign, not an advantage over a CPU. The last build saves four cycles but runs about 9% slower, because its clock is slower.
+The baseline is my own unoptimized sequential kernel on the same FPGA, so the calculated 2,950× speedup of the last saved build measures the redesign, not an advantage over a CPU. The last build saves four cycles but runs about 9% slower, because its clock is slower.
 
 These are RTL co-simulation and place-and-route results. The design was not run on a board.
 

@@ -88,12 +88,12 @@
 
   <g transform="translate(84 548)">
     <rect x="0" y="0" width="190" height="86" rx="8" fill="#eaf2ff" stroke="#4a76ee"/>
-    <text x="22" y="38" class="metric">3,228x</text>
+    <text x="22" y="38" class="metric">2,950x</text>
     <text x="22" y="62" class="metric-label">HLS-estimated speedup</text>
   </g>
   <g transform="translate(308 548)">
     <rect x="0" y="0" width="190" height="86" rx="8" fill="#eaf8f1" stroke="#25a36f"/>
-    <text x="22" y="38" class="metric">4.4 µs</text>
+    <text x="22" y="38" class="metric">4.9 µs</text>
     <text x="22" y="62" class="metric-label">HLS-estimated latency</text>
   </g>
   <g transform="translate(532 548)">

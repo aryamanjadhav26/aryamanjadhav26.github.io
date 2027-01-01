@@ -1,7 +1,7 @@
 <section class="hero-section" aria-labelledby="intro-title">
   <div class="hero-copy">
     <h1 id="intro-title">Aryaman<br>Jadhav<span class="accent">.</span></h1>
-    <p class="hero-context">{{ site.hero_role | escape }}<span>{{ site.hero_background | escape }}</span></p>
+    <p class="hero-context">{{ site.hero_role | escape }}<span>{{ site.hero_background | escape }}{% if site.hero_availability %}<br>{{ site.hero_availability | escape }}{% endif %}</span></p>
     <div class="hero-intro">
       <p class="intro-line" data-typed-intro><span class="sr-only">{{ site.terminal_intro }}</span><span data-typed-text aria-hidden="true">{{ site.terminal_intro }}</span><span class="intro-cursor" aria-hidden="true">_</span></p>
       <p class="personal-note hero-personal">{{ site.personal_note }}</p>
@@ -12,5 +12,5 @@
       <a href="https://github.com/{{ site.external-links.github }}" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a>
     </div>
   </div>
-  {% include adder.html %}
+  <img class="hero-chip" src="{{ '/assets/images/pixel-system.svg' | relative_url }}" width="190" height="190" alt="">
 </section>

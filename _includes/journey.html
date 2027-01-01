@@ -1,7 +1,7 @@
 <section id="journey" class="home-section" aria-labelledby="journey-heading">
   <div class="section-heading"><h2 id="journey-heading"><span class="section-index">02 /</span> How I got here</h2><a class="small-link" href="{{ '/journey/' | relative_url }}">Full story →</a></div>
   <ol class="journey-line">
-    {% for step in site.data.journey %}
+    {% for step in site.data.journey %}{% if step.page_only %}{% continue %}{% endif %}
     <li><p class="journey-when">{{ step.when | escape }}</p><h3>{{ step.title | escape }}</h3><p>{{ step.short | escape }}</p></li>
     {% endfor %}
   </ol>

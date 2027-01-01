@@ -235,33 +235,13 @@ button, a, p, h1, h2, h3, dd { overflow-wrap: anywhere; }
 .terminal-toggle { border: 1px solid var(--line); background: none; color: var(--accent); padding: 4px 10px; }
 .terminal-toggle:hover, .terminal-toggle[aria-expanded='true'] { border-color: var(--accent); }
 
-/* Opening screen: who this is on the left, something working on the right. */
-.hero-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: center; gap: 56px; padding: 52px 0 24px; }
+/* Opening screen: who this is, and one quiet drawing. */
+.hero-section { display: grid; grid-template-columns: minmax(0, 1fr) 190px; align-items: center; gap: 56px; padding: 56px 0 32px; }
+.hero-chip { display: block; width: 190px; image-rendering: pixelated; }
 .hero-section h1 { font-size: clamp(3.2rem, 7vw, 5.4rem); line-height: 1.04; }
-.hero-context { font-size: 1.12rem; line-height: 1.5; }
-.hero-context span { display: block; color: var(--muted); font-size: .93rem; margin-top: 4px; }
-.hero-figure svg { display: block; width: 100%; height: auto; }
-.hero-figure figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 20px; margin: 14px 0 0; font-size: .8rem; line-height: 1.5; color: var(--muted); }
-.hero-figure .quiet-button { color: var(--text); }
-.adder-key { display: flex; flex-wrap: wrap; gap: 4px 16px; grid-row: 2; }
-.adder-key span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border: 1px solid #7f8779; }
-.adder-key .key-carry::before { background: var(--accent); border-color: var(--accent); }
-.adder-key .key-pass::before { background: #5d6557; }
-.hero-figure .quiet-button { grid-column: 2; grid-row: 1 / span 2; }
+.hero-context { font-size: 1.2rem; line-height: 1.5; }
+.hero-context span { display: block; color: var(--muted); font-size: .93rem; margin-top: 10px; }
 figcaption b { font-weight: 600; color: var(--text); margin-right: .35em; }
-.adder-body { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
-.adder-pin { stroke: var(--muted); stroke-width: 4; fill: none; }
-.adder-wire { stroke: var(--line); stroke-width: 1.5; fill: none; transition: stroke .25s; }
-.adder-wire.is-live { stroke: var(--accent); }
-.adder-node { stroke-width: 2; transition: fill .2s, stroke .2s; }
-.adder-node.is-idle, .adder-node.is-none { fill: var(--background); stroke: #5d6557; }
-.adder-node.is-pass { fill: #5d6557; stroke: var(--muted); }
-.adder-node.is-carry { fill: var(--accent); stroke: var(--accent); }
-.hero-figure text { font-family: var(--mono); fill: var(--text); }
-.adder-bit { font-size: 16px; text-anchor: middle; }
-.adder-number { font-size: 16px; font-weight: 600; text-anchor: end; }
-.hero-figure .adder-label { font-size: 12px; text-anchor: end; fill: var(--muted); }
-.hero-figure .adder-out { fill: var(--accent); }
 
 /* Project rows: what it was, what came out, and the evidence beside it. */
 .home-section, .contact-section { padding-top: 72px; }
@@ -281,6 +261,38 @@ figcaption b { font-weight: 600; color: var(--text); margin-right: .35em; }
 .project-figure .project-motion text:not(.motion-stage-label) { display: none; }
 .project-header h1 { max-width: 28ch; }
 .project-abstract { max-width: 850px; }
+
+/* Homepage work reads as decisions: what was wrong, what turned up, what I did about it. */
+.story-list { margin: 0; padding: 0; list-style: none; }
+.story { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 400px; align-items: center; gap: 24px 72px; border-top: 1px solid var(--line); padding: 36px 0; }
+.story-list .story:last-child { border-bottom: 1px solid var(--line); }
+.story h3 { font-size: 1.35rem; }
+.story h3 a { text-decoration: none; }
+.story h3 a::after { content: ''; position: absolute; inset: 0; }
+.story:hover h3 a { color: var(--accent); }
+.story-steps { margin: 16px 0 0; display: grid; gap: 8px; }
+.story-steps > div { display: grid; grid-template-columns: 84px minmax(0, 60ch); gap: 16px; }
+.story-steps dt { font-family: var(--mono); font-size: .8rem; line-height: 1.65rem; color: var(--muted); }
+.story-steps dd { margin: 0; }
+.story-steps > div:last-child dt { color: var(--accent); }
+.story-visual { display: block; width: 100%; height: auto; }
+.story-visual text { font-family: var(--mono); font-size: 12px; fill: var(--muted); }
+.story-visual .sv-strong { fill: var(--text); }
+.story-visual .sv-dark { fill: var(--background); }
+.story-visual .sv-faint { fill: #7f8779; }
+.sv-empty { fill: var(--background); stroke: var(--line); stroke-width: 1.5; }
+.sv-on, .sv-fill { fill: var(--accent); }
+.sv-scope { fill: var(--surface); stroke: #5d6557; stroke-width: 1; }
+.sv-arc { fill: none; stroke: var(--line); stroke-width: 1; }
+.sv-sensor { fill: var(--muted); }
+.sv-ghost { fill: #e9b56a; }
+.sv-block { fill: var(--surface); stroke: #7f8779; stroke-width: 1.5; }
+.sv-wire { fill: none; stroke: #5d6557; stroke-width: 2; }
+.sv-gate { fill: var(--surface); stroke: var(--muted); stroke-width: 2; }
+.sv-edit, .sv-good { fill: none; stroke: var(--accent); stroke-width: 3; }
+.sv-bad { fill: none; stroke: #e9b56a; stroke-width: 3; }
+.sv-end { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 4; fill: none; }
+.sv-save { stroke: var(--accent); stroke-width: 2; fill: none; }
 
 /* The same four steps, short on the homepage and in full on their own page. */
 .journey-when { color: var(--accent); font-size: .8rem; }
@@ -318,17 +330,22 @@ figcaption b { font-weight: 600; color: var(--text); margin-right: .35em; }
 .terminal input:focus { outline: none; }
 
 @media (max-width: 960px) {
-  .hero-section { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 32px; }
   .project-row { grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; }
   .journey-line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .story { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 36px; }
 }
 @media (max-width: 760px) {
   html { scroll-padding-top: 20px; }
   .site-header { position: static; padding: 10px 0; }
   .hero-section, .project-row, .resume-list { grid-template-columns: minmax(0, 1fr); }
   .hero-section { padding: 36px 0 12px; }
-  .hero-figure { max-width: 420px; }
+  .hero-chip { display: none; }
   .project-row { gap: 20px; }
+  .story { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 0 32px; }
+  .story-visual { max-width: 420px; }
+  .hero-context { max-width: none; }
   .project-figure { max-width: 420px; }
   .journey-full li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .home-section, .contact-section { padding-top: 52px; }
@@ -347,5 +364,8 @@ figcaption b { font-weight: 600; color: var(--text); margin-right: .35em; }
   .terminal-bar button { margin-left: auto; }
   .terminal-screen, .terminal-bar { padding-inline: 16px; }
   .terminal input { font-size: 16px; }
+}
+@media (max-width: 520px) {
+  .story-steps > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 @media (max-width: 380px) { .site-nav { gap: 4px 12px; font-size: .8rem; } }

@@ -32,7 +32,7 @@ The homepage uses `featured: true` to showcase computer architecture, sensing, a
 - `_layouts/post.html`: case study, section navigation, resources, and next project.
 - `css/terminal.css`: active styles and responsive layouts.
 - `assets/js/script.js`: intro, project filters, contents links, and email copy.
-- `assets/js/adder.js`: the working 8-bit adder in the hero. `scripts/build-adder.js` draws it into `_includes/adder.html`.
+- `_includes/selected-work.html`: the four homepage projects, each told as a problem, what was found, and what was decided.
 - `assets/js/terminal.js`: optional terminal navigation, opened with the `>_` button or the backtick key.
 
 The site works without JavaScript. The full intro is available to assistive technology; reduced-motion users see static text. Navigation and content never wait for animation. Project filters preserve the selected area in the URL.

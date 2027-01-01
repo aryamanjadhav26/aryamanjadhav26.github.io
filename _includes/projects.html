@@ -1,10 +1,5 @@
 {% assign project_items = site.projects | where_exp: 'item', 'item.hidden != true' | sort: 'card_order' %}
-{% if include.featured %}{% assign project_items = project_items | where: 'featured', true %}{% endif %}
-{% comment %} Figures are numbered on the homepage only, where the hero's adder is Fig. 1. Filters would leave gaps in the index. {% endcomment %}
-<section id="projects" class="projects-section" aria-labelledby="projects-heading"{% unless include.featured %} data-project-browser{% endunless %}>
-  {% if include.featured %}
-    <div class="section-heading"><h2 id="projects-heading"><span class="section-index">01 /</span> Selected work</h2><a class="small-link" href="{{ '/projects/' | relative_url }}">All projects →</a></div>
-  {% else %}
+<section id="projects" class="projects-section" aria-labelledby="projects-heading" data-project-browser>
     <h1 id="projects-heading" class="page-title">Projects<span class="accent">.</span></h1>
     <p class="section-description">Research, hardware, and software. Open one for the decisions, experiments, and lessons behind it.</p>
     <div class="project-filters" data-project-filters hidden role="group" aria-label="Filter projects by area">
@@ -15,10 +10,8 @@
       {% endif %}{% endfor %}
     </div>
     <p class="project-count" data-project-count role="status" aria-live="polite">{{ project_items.size }} projects</p>
-  {% endif %}
   <ol class="project-list">
     {% for item in project_items %}
-      {% assign figure_number = false %}{% if include.featured %}{% assign figure_number = forloop.index | plus: 1 %}{% endif %}
       <li class="project-entry" data-project data-discipline="{{ item.discipline | escape }}">
         <a class="project-row" href="{{ item.url | relative_url }}" aria-labelledby="project-title-{{ forloop.index }}" aria-describedby="project-text-{{ forloop.index }}">
           <div class="project-copy">
@@ -31,7 +24,7 @@
           </div>
           <div class="project-side">
             {% if item.animation %}
-              <figure class="project-figure" aria-hidden="true">{% include project-animation.html kind=item.animation %}<figcaption>{% if figure_number %}<b>Fig. {{ figure_number }}</b> {% endif %}{{ item.figure_caption | default: 'Illustration' | escape }}</figcaption></figure>
+              <figure class="project-figure" aria-hidden="true">{% include project-animation.html kind=item.animation %}<figcaption>{{ item.figure_caption | default: 'Illustration' | escape }}</figcaption></figure>
             {% elsif item.card_visual %}
               {% assign folder_path = item.path | split: '/' | slice: 0, 2 | join: '/' %}
               {% assign card_image = '/' | append: folder_path | append: item.card_visual %}
@@ -42,7 +35,4 @@
       </li>
     {% endfor %}
   </ol>
-  {% if include.featured %}
-    <div class="project-browse-more"><a class="text-link" href="{{ '/projects/' | relative_url }}">See all {{ site.projects | where_exp: 'item', 'item.hidden != true' | size }} projects <span aria-hidden="true">→</span></a></div>
-  {% endif %}
 </section>

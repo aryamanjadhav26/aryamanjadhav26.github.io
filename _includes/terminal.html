@@ -10,7 +10,7 @@
 <script type="application/json" data-terminal-map>
 {
   "home": {{ '/' | relative_url | jsonify }},
-  "about": {{ site.hero_role | append: '. ' | append: site.hero_background | append: '.' | jsonify }},
+  "about": {{ site.hero_role | append: '. ' | append: site.hero_background | append: '. ' | append: site.hero_availability | jsonify }},
   "email": {{ site.email | jsonify }},
   "links": { "github": {{ 'https://github.com/' | append: site.external-links.github | jsonify }}, "linkedin": {{ 'https://www.linkedin.com/in/' | append: site.external-links.linkedin | jsonify }} },
   "resumes": [{% for resume in site.resumes %}{ "name": {{ resume.file | jsonify }}, "url": {{ resume.url | relative_url | jsonify }}, "text": {{ resume.focus | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],

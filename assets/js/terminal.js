@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const commands = {
     help() {
-      ['ls             look around', 'cd projects    go somewhere (cd .. goes back)', 'cat about.txt  read something here', 'open <name>    open a page, resume or source', 'add 90 37      put the chip to work', 'clear, exit    tidy up, or leave'].forEach(line => print(line));
+      ['ls             look around', 'cd projects    go somewhere (cd .. goes back)', 'cat about.txt  read something here', 'open <name>    open a page, resume or source', 'clear, exit    tidy up, or leave'].forEach(line => print(line));
     },
     ls(target) {
       const parts = resolve(target, cwd);
@@ -108,13 +108,6 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     pwd() { print(show(cwd)); },
     whoami() { print('A visitor. For the other person, try cat ~/about.txt'); },
-    add(first, second) {
-      const a = Number(first), b = Number(second);
-      if (![a, b].every(n => Number.isInteger(n) && n >= 0) || first === undefined || second === undefined) { print('add: two whole numbers, like add 90 37', 'error'); return; }
-      if (a + b > 255) { print('add: overflow. It is an 8-bit adder, so the answer has to fit in 255.', 'error'); return; }
-      if (window.ajAdder) { window.ajAdder(a, b); window.scrollTo(0, 0); }
-      print(a + ' + ' + b + ' = ' + (a + b) + (window.ajAdder ? '' : '  (run it on the home page to watch the chip do it)'));
-    },
     history() { history.forEach((line, index) => print((index + 1) + '  ' + line)); },
     clear() { log.textContent = ''; },
     exit() { close(); },

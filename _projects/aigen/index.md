@@ -5,7 +5,7 @@ short_title: 'AIGen: Circuit Generation'
 permalink: /projects/aigen/
 category: Generative ML & Digital Design
 discipline: Software & ML
-card_order: -40
+card_order: -25
 animation: circuit
 featured: true
 year: 2026
@@ -18,6 +18,11 @@ description: A generative model that drafts a logic circuit from its truth table
 visitor_summary: Generating small, functionally correct logic circuits from their truth tables.
 contribution: Ran a parallel study, in my own implementation, of what the generator can learn and what must be computed exactly.
 question: Can a model draft a smaller circuit from its truth table?
+story:
+  visual: circuit
+  problem: A circuit only works if every part of it is right.
+  found: Edits that helped alone cancelled out together.
+  decided: Generate smaller subcircuits and reuse the correct ones.
 finding: Our team's pipeline needed fewer gates than the standard tool alone, and the gap grew with circuit size.
 figure_caption: "Illustration: refining a circuit toward its target"
 skills:

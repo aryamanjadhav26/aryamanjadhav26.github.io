@@ -14,6 +14,12 @@ description: Trace-driven C++ models of instruction mix, in-order pipelines, bra
 visitor_summary: A trace-driven CPU study of when forwarding, branch prediction, and out-of-order scheduling improve performance.
 contribution: Extended the course simulators with pipeline hazard handling, a Gshare predictor, and out-of-order execution logic.
 question: When does smarter instruction scheduling pay off?
+home_title: Processor and memory modeling
+story:
+  visual: processor
+  problem: One average CPI (cycles per instruction) hides how differently workloads behave.
+  found: Out-of-order execution cut CPI on a workload stalled by dependencies, and left one already at peak throughput unchanged.
+  decided: Evaluate each design by CPI per workload, not by one average.
 finding: Out-of-order scheduling cut one program's simulated run time by 41% and left another unchanged.
 figure_caption: "Illustration: instructions moving through a pipeline"
 glance:

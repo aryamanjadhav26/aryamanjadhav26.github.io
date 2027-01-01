@@ -18,6 +18,12 @@ contribution: The specific part you designed, built, integrated, or evaluated.
 # The index row reads as a question and its answer. Omit finding until a result supports it.
 # question: The one thing this project set out to learn?
 # finding: What came out of it, in one plain sentence.
+# Homepage projects only:
+# story:
+#   visual: radar
+#   problem: What was wrong, or what limited the system.
+#   found: What turned up when you looked.
+#   decided: What you did about it.
 # figure_caption: "Illustration: what the drawing shows"
 # Choose an existing conceptual illustration, or add a case to _includes/project-animation.html.
 # animation: pipeline

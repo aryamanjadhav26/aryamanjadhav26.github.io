@@ -23,6 +23,8 @@ description: >-
   Electrical and computer engineering portfolio spanning hardware, software, machine learning, and systems research.
 hero_role: Computer architecture, sensing & machine learning
 hero_background: M.S. in electrical and computer engineering, Georgia Tech
+# Shown under the degree. Leave empty to hide it.
+hero_availability: Looking for full-time roles from mid-February 2027
 
 
 # Place your profile image in /assets/images/profile-image/folder and edit the file name

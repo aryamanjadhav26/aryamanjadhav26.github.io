@@ -6,7 +6,7 @@ category: Performance modeling
 discipline: Computer Architecture
 card_order: -44
 period: Fall 2025
-featured: true
+featured: false
 project_status: Completed coursework
 animation: memory-hierarchy
 github: https://github.com/aryamanjadhav26/cpu-microarchitecture-performance-modeling
