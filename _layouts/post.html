@@ -5,12 +5,11 @@ layout: wrapper
   <header class="project-header">
     <p class="eyebrow">{{ page.category | escape }}{% if page.period %} / {{ page.period | escape }}{% elsif page.year %} / {{ page.year }}{% endif %}{% if page.project_status %} / {{ page.project_status | escape }}{% endif %}{% if page.earlier_work %} / Earlier work{% endif %}</p>
     <h1>{{ page.title | escape }}</h1>
-    <div class="project-abstract{% if page.evidence %} has-evidence{% endif %}"><div>
+    <div class="project-abstract">
     <p class="project-description">{{ page.description }}</p>
     {% if page.contribution %}<p class="project-attribution"><span>My contribution /</span> {{ page.contribution | escape }}</p>{% endif %}
     {% if page.finding %}<p class="project-attribution"><span>Finding /</span> {{ page.finding | escape }}</p>{% endif %}
     </div>
-    {% if page.evidence %}{% include evidence.html data=page.evidence %}{% endif %}</div>
   </header>
   {% if page.glance %}
     <dl class="project-glance">{% for point in page.glance %}<div><dt>{{ point.label }}</dt><dd>{{ point.value }}</dd></div>{% endfor %}</dl>

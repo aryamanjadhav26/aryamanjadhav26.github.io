@@ -64,6 +64,9 @@ for path, page in pages.items():
         if 'contact' not in page.ids:
             errors.append(f'{path.relative_to(ROOT)}: missing contact section')
         for reference in page.references:
+            # Unversioned styles or scripts let browsers pair a new page with an old cached file.
+            if reference.startswith('/') and reference.endswith(('.css', '.js')):
+                errors.append(f'{path.relative_to(ROOT)}: unversioned asset: {reference}')
             if reference.startswith('/') and '#' in reference:
                 errors.append(f'{path.relative_to(ROOT)}: link jumps into another page: {reference}')
     if 'main-content' in page.ids and page.headings != 1:

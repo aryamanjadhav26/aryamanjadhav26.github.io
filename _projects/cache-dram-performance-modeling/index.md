@@ -15,13 +15,7 @@ visitor_summary: A memory-system simulation comparing cache allocation and DRAM 
 contribution: Extended the course simulator with cache and DRAM timing logic and static and utility-based L2 way partitioning.
 question: Do fewer cache misses mean a faster finish?
 finding: The cache split with the fewest misses took the longest to finish.
-evidence:
-  title: "Extra run time over the fastest way to split the cache"
-  bars:
-    - { label: "4 / 12 split", value: 0, display: "fastest" }
-    - { label: "Shared", value: 2.8, display: "+2.8%" }
-    - { label: "8 / 8 split", value: 5.4, display: "+5.4%" }
-    - { label: "12 / 4, fewest misses", value: 10.2, display: "+10.2%", lead: true }
+figure_caption: "Illustration: two private caches, one shared cache, and main memory"
 skills:
   - name: Memory hierarchy modeling
     application: Modeled cache hits and misses, dirty writebacks, and DRAM row access timing in C++.

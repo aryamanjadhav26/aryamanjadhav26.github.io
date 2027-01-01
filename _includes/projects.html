@@ -30,10 +30,8 @@
             </div>
           </div>
           <div class="project-side">
-            {% if item.evidence %}
-              {% include evidence.html data=item.evidence number=figure_number %}
-            {% elsif item.animation %}
-              <figure class="evidence" aria-hidden="true">{% include project-animation.html kind=item.animation %}<figcaption>{% if figure_number %}<b>Fig. {{ figure_number }}</b> {% endif %}{{ item.figure_caption | default: 'Illustration' | escape }}</figcaption></figure>
+            {% if item.animation %}
+              <figure class="project-figure" aria-hidden="true">{% include project-animation.html kind=item.animation %}<figcaption>{% if figure_number %}<b>Fig. {{ figure_number }}</b> {% endif %}{{ item.figure_caption | default: 'Illustration' | escape }}</figcaption></figure>
             {% elsif item.card_visual %}
               {% assign folder_path = item.path | split: '/' | slice: 0, 2 | join: '/' %}
               {% assign card_image = '/' | append: folder_path | append: item.card_visual %}

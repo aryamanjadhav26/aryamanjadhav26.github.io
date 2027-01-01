@@ -13,12 +13,7 @@ visitor_summary: An 8-bit processor, a custom instruction set, and an assembler 
 contribution: Designed the instruction set and SystemVerilog processor, and built the Python assembler.
 question: Can a tiny instruction set do 16-bit math on an 8-bit processor?
 finding: Half the instructions in one conversion program were overhead. Only five did addition.
-evidence:
-  title: "What 209 instructions did in the integer-to-float program"
-  bars:
-    - { label: "Shift, step, load", value: 105, display: "105", lead: true }
-    - { label: "Add", value: 5, display: "5" }
-    - { label: "Everything else", value: 99, display: "99" }
+figure_caption: "Illustration: fetch, decode, execute, write back"
 year: 2025
 github: https://github.com/aryamanjadhav26/andor9-8bit-processor
 description: Designed a SystemVerilog load-store processor and assembler around a 9-bit ISA and 8-bit datapath, with multi-byte conversion routines for a custom 16-bit floating representation.

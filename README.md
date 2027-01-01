@@ -34,7 +34,6 @@ The homepage uses `featured: true` to showcase computer architecture, sensing, a
 - `assets/js/script.js`: intro, project filters, contents links, and email copy.
 - `assets/js/adder.js`: the working 8-bit adder in the hero. `scripts/build-adder.js` draws it into `_includes/adder.html`.
 - `assets/js/terminal.js`: optional terminal navigation, opened with the `>_` button or the backtick key.
-- `_includes/evidence.html`: the small labelled bar figure used by projects with measured results.
 
 The site works without JavaScript. The full intro is available to assistive technology; reduced-motion users see static text. Navigation and content never wait for animation. Project filters preserve the selected area in the URL.
 

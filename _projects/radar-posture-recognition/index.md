@@ -15,15 +15,8 @@ description: A five-posture radar classifier that showed why better indoor sensi
 visitor_summary: Recognizing seated posture from radar, and why the answer starts with detection.
 contribution: Worked on the radar pipeline and point-cloud models, and traced their limits back to the detection stage.
 question: Can a small radar tell how someone is sitting?
-finding: The network and postures stayed the same. Changing the radar data changed the accuracy.
-evidence:
-  title: "Posture accuracy on people not seen in training"
-  max: 100
-  bars:
-    - { label: "Dense radar, person 1", value: 98.5, display: "98.5%" }
-    - { label: "Dense radar, person 2", value: 80.6, display: "80.6%" }
-    - { label: "Small radar, average", value: 57, display: "57%", lead: true }
-    - { label: "Guessing, 1 in 5", value: 20, display: "20%" }
+finding: It generalized poorly to new rooms, which pointed at the sensing and not the classifier.
+figure_caption: "Illustration: radar points sorted into one of five postures"
 skills:
   - name: Point-cloud classification
     application: Developing a five-class seated-posture classifier from sparse radar measurements.
@@ -60,7 +53,7 @@ We also recorded a denser four-chip radar alongside the small one, and used a mo
 
 ## The clue
 
-A model trained on the dense radar reached 98.5% and 80.6% on two people held out of training. The same model on the small radar did no better than guessing. Training directly for the small radar helped, but accuracy on unseen people still averaged 57% and varied from person to person.
+The classifier generalized poorly to new rooms and new people. A model trained on the dense radar did not carry over to the small one, and training directly for the small radar helped only partly.
 
 The network and the postures had not changed. What changed was the data reaching the network, which pointed at the sensing and not the classifier.
 
